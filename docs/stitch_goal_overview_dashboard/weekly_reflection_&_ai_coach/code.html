@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weekly Reflection &amp; AI Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "primary-content": "#1c1c0d",
+                        "accent": "#6b8c96", // Muted blue/green accent
+                        "background-light": "#fcfcf8", // Soft off-white
+                        "background-surface": "#ffffff", // Pure white for cards
+                        "background-dark": "#1a1a18",
+                        "text-main": "#1c1c0d", // Deep charcoal/navy
+                        "text-muted": "#686860", // Muted gray
+                        "surface-highlight": "#f4f4e6", // Subtle highlight
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        body {
+            font-family: 'Spline Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white h-screen flex flex-col overflow-hidden w-full max-w-md mx-auto shadow-2xl border-x border-gray-100 dark:border-gray-800">
+<!-- Top App Bar -->
+<header class="flex-none pt-12 pb-2 px-6 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md sticky top-0 z-20">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-highlight/50 transition-colors text-text-main dark:text-white">
+<span class="material-symbols-outlined text-[28px]">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-xs font-semibold tracking-widest uppercase text-text-muted">Weekly Briefing</span>
+<span class="text-sm font-medium text-text-main dark:text-white opacity-80">Week 42 • Oct 16-22</span>
+</div>
+<button class="p-2 -mr-2 rounded-full hover:bg-surface-highlight/50 transition-colors text-text-main dark:text-white">
+<span class="material-symbols-outlined text-[24px]">ios_share</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-32">
+<!-- Milestone Context Card (Hero) -->
+<div class="bg-background-surface dark:bg-zinc-900 rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] mb-8 border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="text-text-muted dark:text-gray-400 text-xs font-bold tracking-widest uppercase mb-1">Current Focus</h2>
+<h1 class="text-2xl font-bold text-text-main dark:text-white leading-tight">Next Milestone:<br/>600 Points</h1>
+</div>
+<div class="h-10 w-10 rounded-full bg-surface-highlight flex items-center justify-center text-text-main">
+<span class="material-symbols-outlined">flag</span>
+</div>
+</div>
+<!-- Custom Timer Component -->
+<div class="flex gap-3 mb-6">
+<div class="flex-1 bg-surface-highlight dark:bg-zinc-800 rounded-2xl p-3 flex flex-col items-center justify-center">
+<span class="text-xl font-bold font-display text-text-main dark:text-white">18</span>
+<span class="text-[10px] uppercase tracking-wide text-text-muted">Days Left</span>
+</div>
+<div class="flex-1 bg-surface-highlight dark:bg-zinc-800 rounded-2xl p-3 flex flex-col items-center justify-center">
+<span class="text-xl font-bold font-display text-text-main dark:text-white">Feb 21</span>
+<span class="text-[10px] uppercase tracking-wide text-text-muted">Due Date</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-sm font-medium text-text-main dark:text-white">Progress</span>
+<span class="text-xs font-bold text-accent">65%</span>
+</div>
+<div class="h-2 w-full bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[65%] rounded-full"></div>
+</div>
+<p class="text-xs text-text-muted mt-1">On track to complete 2 days early</p>
+</div>
+</div>
+<!-- Chat Interface / AI Coach Section -->
+<div class="flex flex-col gap-6">
+<!-- AI Message 1 -->
+<div class="flex gap-4 items-end animate-fade-in-up">
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-gray-100 shadow-sm" data-alt="Abstract geometric shape gradient representing AI" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA1Bt7WvjK7n5aohAff_PSAPD-nDpgMiv9YaDQizt-RMdY4il8yXTGhQFwKtE-m4hzQVJ0QoV2rWlRuCBEKpfMy5JY1yYJuENQ8WDiKmGsdfJwUKcRbVEmnWdrosp0U3S95Gkp2CA4kUOOg3YfREmqew3flJFj0fc5r5jQA7_8PZc7rvjQ5a1yjlS2ufWIihO8dyro68uPljIJMpXPbRaIf0S0s_vP7ut5nYA7bY962KBjtSVslXiX9NT0tsBS9yLIkxob6sIHYAiLL');"></div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-background-surface dark:bg-zinc-900 p-5 rounded-2xl rounded-bl-sm shadow-sm border border-gray-100 dark:border-gray-800">
+<p class="text-[15px] leading-relaxed text-text-main dark:text-gray-200">
+                            Looking at your progress this week, you are trending slightly ahead of schedule. Your velocity suggests you will hit the <span class="font-semibold text-text-main dark:text-white">600-point mark</span> by Feb 19th, 2 days early.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Weekly Summary Block (Structured AI Output) -->
+<div class="flex gap-4 items-end animate-fade-in-up delay-100">
+<div class="w-8 h-8 shrink-0"></div> <!-- Spacer to align with chat -->
+<div class="flex flex-col gap-1 w-full">
+<div class="bg-surface-highlight/50 dark:bg-zinc-800/50 p-4 rounded-2xl border border-transparent dark:border-zinc-700">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-accent text-lg">analytics</span>
+<span class="text-xs font-bold uppercase tracking-wider text-text-muted">Weekly Summary</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-gray-50 dark:border-zinc-800">
+<span class="block text-2xl font-bold text-text-main dark:text-white mb-0.5">12</span>
+<span class="text-xs text-text-muted">Tasks Done</span>
+</div>
+<div class="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-gray-50 dark:border-zinc-800">
+<span class="block text-2xl font-bold text-accent mb-0.5">+5%</span>
+<span class="text-xs text-text-muted">Velocity</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Message 2 (Reflection Question) -->
+<div class="flex gap-4 items-end animate-fade-in-up delay-200">
+<div class="w-8 h-8 rounded-full bg-cover bg-center shrink-0 border border-gray-100 shadow-sm" data-alt="Abstract geometric shape gradient representing AI" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAurqRYiKoXRCleHFwShL3eZPoMwfnxc0JYQgoHuqiHCY_35emK8seeD3yYUc4tjM67t-6Vd6q50uvRrzlMZLs8g283UMos5jf2TfWC1LZs4ZMiYUdUNsU5MBK2z6nntwzXv_E7VMJlsrA7o6y2soVF5DoFDFYC7d-2RuOz_27XNlTD8cLyrmy_FiAcP3NVCbxAt61JpGss5TXMAHyH94x-QfqTQaK-ygrYqFOrg3KvmbC4u94dB2FFLtEBsWsw2DaTAb8MESfE9BO_');"></div>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<div class="bg-background-surface dark:bg-zinc-900 p-5 rounded-2xl rounded-bl-sm shadow-sm border border-gray-100 dark:border-gray-800">
+<p class="text-[15px] leading-relaxed text-text-main dark:text-gray-200">
+                            You completed the 'Market Research' block faster than anticipated. Do you want to pull forward tasks from next week to maintain momentum, or bank the rest?
+                        </p>
+</div>
+<span class="text-xs text-text-muted ml-2 mt-1">AI Coach • Just now</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Interaction Area -->
+<div class="fixed bottom-0 w-full max-w-md bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pt-12 pb-8 px-6 z-10 pointer-events-none">
+<div class="flex flex-col gap-4 pointer-events-auto">
+<!-- Quick Responses Horizontal Scroll -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 mask-linear">
+<button class="flex-shrink-0 bg-primary hover:bg-yellow-300 text-primary-content px-6 py-3.5 rounded-full font-semibold text-sm shadow-lg shadow-yellow-200/50 dark:shadow-none transition-all transform active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check</span>
+                    Agree &amp; Continue
+                </button>
+<button class="flex-shrink-0 bg-white dark:bg-zinc-800 hover:bg-gray-50 text-text-main dark:text-white px-6 py-3.5 rounded-full font-medium text-sm shadow-sm border border-gray-200 dark:border-gray-700 transition-all active:scale-95 whitespace-nowrap">
+                    Adjust Plan
+                </button>
+<button class="flex-shrink-0 bg-transparent text-text-muted hover:text-text-main dark:hover:text-white px-4 py-3.5 rounded-full font-medium text-sm transition-colors whitespace-nowrap">
+                    Skip this week
+                </button>
+</div>
+<!-- Tab Bar -->
+<nav class="bg-white dark:bg-zinc-900 rounded-full px-6 py-4 shadow-[0_4px_20px_rgb(0,0,0,0.08)] flex justify-between items-center border border-gray-100 dark:border-zinc-800 mx-2">
+<button class="flex flex-col items-center gap-1 text-text-muted hover:text-text-main transition-colors">
+<span class="material-symbols-outlined filled">home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-main dark:text-white">
+<span class="material-symbols-outlined text-accent" style="font-variation-settings: 'FILL' 1;">track_changes</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-muted hover:text-text-main transition-colors">
+<span class="material-symbols-outlined">folder_open</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-muted hover:text-text-main transition-colors">
+<div class="w-6 h-6 rounded-full bg-gray-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJRROapbtGV6no-wnIULY4C79j_OqXWcFPa0cNGDXy0oeDOlQ8x66ZeoYS4XysFzp87mUR8KxlZSDyfYfAAy3bQJC1ZQZ49xjpis-fIbTeX72fXI1YLz4VCx43uiWLUr4RDjeTcQ_TzRAc8__ke3sl8URMuo9HdZ4zb9GGbRqDHhJZyCbiXapkYO-08NXPcUPJ2mTV0hDJR1m4NejIGNm38_ZZTrHuJz8T-4dZqsWPP87RSY7LzC0twwv3STMQIh6a_wQGHo2j3tTQ"/>
+</div>
+</button>
+</nav>
+</div>
+</div>
+</body></html>

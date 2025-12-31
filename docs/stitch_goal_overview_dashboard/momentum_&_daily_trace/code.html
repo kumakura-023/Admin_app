@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Momentum &amp; Daily Trace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#23220f",
+                        "charcoal": "#1c1c0d",
+                        "charcoal-light": "#2f2f24",
+                        "accent-muted": "#9e9d47",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(28, 28, 13, 0.05)',
+                        'glow': '0 0 15px rgba(249, 245, 6, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-charcoal dark:text-white font-display min-h-screen pb-24 selection:bg-primary selection:text-black antialiased">
+<!-- Top Navigation -->
+<nav class="flex items-center justify-between p-6 pt-8 sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Momentum</h1>
+<button class="flex items-center justify-center size-10 rounded-full overflow-hidden bg-white dark:bg-white/10 shadow-sm border border-black/5 dark:border-white/5">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</button>
+</nav>
+<main class="px-6 flex flex-col gap-8 max-w-md mx-auto w-full">
+<!-- Weekly Momentum Section -->
+<section class="flex flex-col gap-4 animate-fade-in">
+<div class="flex items-end justify-between px-1">
+<h2 class="text-2xl font-bold tracking-tight">Weekly Momentum</h2>
+<span class="text-sm font-medium text-accent-muted dark:text-gray-400 mb-1">Week 42</span>
+</div>
+<div class="bg-white dark:bg-charcoal-light rounded-xl p-6 shadow-soft border border-black/5 dark:border-white/5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-1">Objectives Achieved</p>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-bold text-charcoal dark:text-white">5</span>
+<span class="text-xl text-gray-400 font-medium">/ 7</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="inline-flex items-center justify-center size-10 rounded-full bg-primary/20 text-yellow-700 dark:text-yellow-200">
+<span class="material-symbols-outlined">trending_up</span>
+</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="relative h-4 w-full bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden mb-4">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="width: 71%;">
+<div class="absolute top-0 right-0 bottom-0 w-full h-full bg-gradient-to-l from-white/30 to-transparent"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 text-sm text-accent-muted dark:text-gray-400">
+<span class="material-symbols-outlined text-[18px]">update</span>
+<p>2 days until Weekly Review</p>
+</div>
+</div>
+</section>
+<!-- Active Milestone Section -->
+<section class="flex flex-col gap-4">
+<h2 class="text-xl font-bold tracking-tight px-1">Active Milestone</h2>
+<div class="group relative flex flex-col overflow-hidden bg-white dark:bg-charcoal-light rounded-xl shadow-soft border border-black/5 dark:border-white/5 transition-transform active:scale-[0.98]">
+<!-- Image Container -->
+<div class="relative h-40 w-full overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Abstract view of modern minimalist architecture against a blue sky" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYkewcowXyWbWaRWoDK-3kaBbOcCshFBKRospxhT8EhM0gqObkK0WIjQmDUKNJX9M41atfbD6xkAz72vWsC-BahwPeU9Q-ej8irBN-vdabwTI70Qe_4TytTDELLwIUi2KG2QEKzhcoDxmYRwxAQPcnOUuxyImUOZWju_S-ALcYH5pO1TPWlve8YvKiATVlNTZG8G733lOK9_mdn-GcnE4_fRY7UEgVu5llnC_lbjCbz_9fSFuzqOqi3fAyA1dAmn7uOj51gQTxg5i7");'>
+</div>
+<div class="absolute bottom-4 left-4 right-4 z-20 flex justify-between items-end">
+<span class="bg-white/20 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full border border-white/10">
+                            In Progress
+                        </span>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<h3 class="text-lg font-bold leading-tight pr-4">Launch Beta v1</h3>
+<button class="text-gray-400 hover:text-charcoal dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex items-center gap-3 bg-background-light dark:bg-white/5 p-3 rounded-lg border border-black/5 dark:border-white/5">
+<span class="material-symbols-outlined text-accent-muted dark:text-primary">timer</span>
+<div class="flex flex-col">
+<span class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Next Checkpoint</span>
+<span class="text-sm font-bold text-charcoal dark:text-white">In 6 Days</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Trace Section -->
+<section class="flex flex-col gap-4">
+<h2 class="text-xl font-bold tracking-tight px-1">Daily Trace</h2>
+<div class="bg-white dark:bg-charcoal-light rounded-xl p-1 shadow-soft border border-black/5 dark:border-white/5">
+<div class="p-5 flex flex-col gap-6">
+<!-- Mood Selector -->
+<div>
+<label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 text-center">How did today feel?</label>
+<div class="flex justify-between items-center px-2">
+<button class="group flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary">sunny</span>
+</button>
+<button class="group flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary">partly_cloudy_day</span>
+</button>
+<button class="group flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary">cloud</span>
+</button>
+<button class="group flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary">rainy</span>
+</button>
+<button class="group flex flex-col items-center gap-1 opacity-60 hover:opacity-100 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl group-hover:text-primary">thunderstorm</span>
+</button>
+</div>
+</div>
+<div class="h-px bg-gray-100 dark:bg-white/10 w-full"></div>
+<!-- Input -->
+<div class="relative">
+<textarea class="w-full bg-background-light dark:bg-black/20 border-0 rounded-lg p-3 text-base text-charcoal dark:text-white placeholder:text-gray-400 focus:ring-2 focus:ring-primary focus:ring-offset-0 resize-none" placeholder="Brief reflection or one key win..." rows="2"></textarea>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary hover:bg-yellow-300 text-charcoal font-bold py-4 rounded-full shadow-glow flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">edit_note</span>
+                        Log Trace
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-charcoal-light/90 backdrop-blur-xl border-t border-black/5 dark:border-white/5 pb-6 pt-2 z-50">
+<div class="flex justify-around items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 p-2 text-charcoal dark:text-primary w-16">
+<span class="material-symbols-outlined fill-1">bolt</span>
+<span class="text-[10px] font-bold">Trace</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 dark:text-gray-500 w-16 hover:text-charcoal dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">flag</span>
+<span class="text-[10px] font-medium">Goals</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 dark:text-gray-500 w-16 hover:text-charcoal dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-medium">Plan</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 text-gray-400 dark:text-gray-500 w-16 hover:text-charcoal dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</div>
+</nav>
+</body></html>

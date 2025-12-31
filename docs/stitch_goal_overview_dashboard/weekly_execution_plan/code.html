@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weekly Execution Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "primary-content": "#1c1c0d",
+                        "secondary": "#e9e8ce",
+                        "background-light": "#fcfcf8",
+                        "background-dark": "#1c1c1a", // Slightly darker for dark mode
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c2c2a",
+                        "text-main": "#1c1c0d",
+                        "text-muted": "#6b6b5f",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(28, 28, 13, 0.05)',
+                        'glow': '0 0 15px rgba(249, 245, 6, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* iOS-like scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display antialiased selection:bg-primary selection:text-primary-content">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark overflow-hidden shadow-2xl">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-background-light/80 dark:bg-background-dark/80 px-6 pt-12 pb-4 border-b border-transparent transition-all duration-300">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-xs font-semibold tracking-wider uppercase text-text-muted dark:text-gray-400 mb-1">Weekly Focus</span>
+<h1 class="text-2xl font-bold tracking-tight text-text-main dark:text-white">Execution Plan</h1>
+</div>
+<button class="relative group p-2 rounded-full hover:bg-secondary/30 transition-colors">
+<span class="material-symbols-outlined text-text-main dark:text-white !text-[28px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-background-light dark:border-background-dark"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-32 px-6 pt-6 space-y-8">
+<!-- Active Milestone Card -->
+<section class="relative overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-soft group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 opacity-10">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract geometric pattern representing structure and progress" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAud7xkb873-yQwiKgsm9KYPapffo9IOpplVP9kBt8xg22sku0vq9K0un9k_izojmM-CB-quqZSb4CEWKfCHEUyj_vsHMHW27FnUKajuK6pQCpip3aPdCn50Of9KWk-hZmXk-ILgWLTkfuAjC9rDA8ByO8Iv7OxKNUPSv-TPG8LimS80FVbb8EQrHsBRqT5LjhaZrWI7W4olTLtzjiSIfSh3I08731PZlJJUzMkgG5jHslyD43lt_4TTPnYXL0qcNM7hABTRARu0OIi');"></div>
+</div>
+<div class="relative z-10 p-6 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 text-text-main dark:text-primary text-xs font-bold tracking-wide uppercase mb-3">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                Active Milestone
+                            </span>
+<h2 class="text-3xl font-bold leading-tight text-text-main dark:text-white">600 Points<br/><span class="text-text-muted dark:text-gray-400 font-medium text-2xl">by Feb 21</span></h2>
+</div>
+<!-- Progress Ring Mini -->
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="transform -rotate-90 w-full h-full" viewbox="0 0 36 36">
+<path class="text-secondary dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary drop-shadow-[0_0_2px_rgba(249,245,6,0.5)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="65, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-text-main dark:text-white">65%</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-secondary dark:border-gray-700">
+<div class="flex flex-col">
+<span class="text-xs text-text-muted dark:text-gray-400 uppercase tracking-wide font-medium">Time Remaining</span>
+<span class="text-lg font-bold text-text-main dark:text-white">18 Days</span>
+</div>
+<button class="bg-primary text-primary-content px-5 py-2.5 rounded-full text-sm font-bold shadow-glow hover:scale-105 active:scale-95 transition-transform flex items-center gap-2">
+                            View Roadmap
+                            <span class="material-symbols-outlined !text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Active Objectives Section -->
+<section class="space-y-5">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xl font-bold text-text-main dark:text-white">Active Objectives</h3>
+<span class="text-sm font-medium text-text-muted dark:text-gray-400">3 in progress</span>
+</div>
+<!-- Objective Card 1 -->
+<div class="group bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent hover:border-secondary transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-10 h-10 rounded-full bg-secondary/50 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white">
+<span class="material-symbols-outlined !text-[20px]">mail</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-text-main dark:text-white leading-tight">Cold Outreach Emails</h4>
+<p class="text-xs text-text-muted dark:text-gray-400 mt-0.5">High Priority • Daily</p>
+</div>
+</div>
+<span class="text-sm font-bold font-mono bg-background-light dark:bg-black/20 px-2 py-1 rounded text-text-main dark:text-white">120<span class="text-text-muted dark:text-gray-500">/200</span></span>
+</div>
+<div class="relative h-3 w-full bg-secondary dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs font-medium text-primary-content bg-primary/20 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">trending_up</span>
+                            +5 today
+                        </span>
+<button class="text-xs font-semibold text-text-muted hover:text-text-main dark:hover:text-white transition-colors">Log Activity</button>
+</div>
+</div>
+<!-- Objective Card 2 -->
+<div class="group bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent hover:border-secondary transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-10 h-10 rounded-full bg-secondary/50 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white">
+<span class="material-symbols-outlined !text-[20px]">handshake</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-text-main dark:text-white leading-tight">Client Meetings Booked</h4>
+<p class="text-xs text-text-muted dark:text-gray-400 mt-0.5">Weekly Goal</p>
+</div>
+</div>
+<span class="text-sm font-bold font-mono bg-background-light dark:bg-black/20 px-2 py-1 rounded text-text-main dark:text-white">7<span class="text-text-muted dark:text-gray-500">/20</span></span>
+</div>
+<div class="relative h-3 w-full bg-secondary dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="width: 35%;"></div>
+</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs font-medium text-text-muted dark:text-gray-400">On track for weekly target</span>
+<button class="text-xs font-semibold text-text-muted hover:text-text-main dark:hover:text-white transition-colors">Log Activity</button>
+</div>
+</div>
+<!-- Objective Card 3 -->
+<div class="group bg-surface-light dark:bg-surface-dark rounded-xl p-5 shadow-soft border border-transparent hover:border-secondary transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-3 items-center">
+<div class="w-10 h-10 rounded-full bg-secondary/50 dark:bg-gray-800 flex items-center justify-center text-text-main dark:text-white">
+<span class="material-symbols-outlined !text-[20px]">design_services</span>
+</div>
+<div>
+<h4 class="text-base font-bold text-text-main dark:text-white leading-tight">Prototype Iterations</h4>
+<p class="text-xs text-text-muted dark:text-gray-400 mt-0.5">Design Phase</p>
+</div>
+</div>
+<span class="text-sm font-bold font-mono bg-background-light dark:bg-black/20 px-2 py-1 rounded text-text-main dark:text-white">3<span class="text-text-muted dark:text-gray-500">/5</span></span>
+</div>
+<div class="relative h-3 w-full bg-secondary dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<div class="flex justify-between items-center mt-3">
+<span class="text-xs font-medium text-red-500 bg-red-50 dark:bg-red-900/20 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined !text-[14px]">warning</span>
+                            Falling behind
+                        </span>
+<button class="text-xs font-semibold text-text-muted hover:text-text-main dark:hover:text-white transition-colors">Log Activity</button>
+</div>
+</div>
+</section>
+<!-- Momentum Vault (Completed) -->
+<section class="pb-6">
+<div class="flex items-center gap-2 mb-4 px-1 opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-text-muted !text-[20px]">lock_open</span>
+<h3 class="text-sm font-bold uppercase tracking-widest text-text-muted">Momentum Vault</h3>
+<div class="h-px bg-secondary dark:bg-gray-700 flex-1 ml-2"></div>
+</div>
+<div class="bg-surface-light/50 dark:bg-surface-dark/50 rounded-xl p-4 border border-secondary/50 dark:border-gray-800 flex items-center justify-between">
+<div class="flex items-center gap-3 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+<div class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-700 dark:text-green-400">
+<span class="material-symbols-outlined !text-[18px]">check</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-text-main dark:text-white decoration-secondary decoration-2">Competitor Analysis</p>
+<p class="text-[10px] text-text-muted">Completed Tuesday</p>
+</div>
+</div>
+<span class="text-xs font-bold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">+50 pts</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="absolute bottom-0 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-secondary dark:border-gray-800 pb-8 pt-2 px-6">
+<div class="flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<span class="material-symbols-outlined text-text-muted group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-white transition-colors !text-[24px]">flag</span>
+<span class="text-[10px] font-medium text-text-muted group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-white transition-colors">Goals</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<div class="relative">
+<span class="absolute -inset-2 bg-primary/20 blur-md rounded-full"></span>
+<span class="relative material-symbols-outlined text-text-main dark:text-primary transition-colors !text-[24px] fill-current" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="text-[10px] font-bold text-text-main dark:text-primary transition-colors">Execute</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 group" href="#">
+<span class="material-symbols-outlined text-text-muted group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-white transition-colors !text-[24px]">history_edu</span>
+<span class="text-[10px] font-medium text-text-muted group-hover:text-text-main dark:text-gray-500 dark:group-hover:text-white transition-colors">Reflect</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

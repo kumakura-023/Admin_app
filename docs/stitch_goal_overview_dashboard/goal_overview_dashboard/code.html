@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Goal Overview Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f9f506",
+                        "primary-dark": "#c2c005",
+                        "secondary": "#546e7a", // Muted Blue/Green (Blue Gray 600)
+                        "secondary-light": "#78909c",
+                        "background-light": "#f2f2f7", // iOS System Gray 6 / Off white
+                        "background-dark": "#1c1c1e",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c2c2e",
+                        "text-main": "#1c1c1d",
+                        "text-muted": "#8e8e93",
+                        "navy": "#232325",
+                        "progress-bg": "#e5e5ea", // iOS light gray
+                        "progress-bg-dark": "#3a3a3c",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    boxShadow: {
+                        'soft': '0 8px 30px -4px rgba(0, 0, 0, 0.04)',
+                        'glow': '0 0 15px rgba(249, 245, 6, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(248, 248, 245, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .dark .glass-nav {
+            background: rgba(28, 28, 30, 0.8);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }body {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-display antialiased selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark pb-32 shadow-2xl">
+<header class="px-6 pt-14 pb-4 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center ring-2 ring-white dark:ring-navy shadow-sm" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBKE4BpM2miqT-E4FMDzRKhi7Bu4yc_Fga8wDc4SUYk_Sb-NVFP8_3jFrpjIT8M7V4VgEacgbbfAN2-XkG5yFBOlidQQKtna3UHiDgIoQVJvc01bHjbhaFyuh3Cv0_7osqlIGc8LypmMj5m20v8yMAzEFJZQRTkGS7eevfwjSgVhRSZVEhwll3pDAQ1BsO3dmI8yeVTy3R8fBg0mTUSg4xUvHUp45BIKAWmtsqHGgA1IxwId_D3aUDGITgjIfCpNXbF07XKI1CWsUhh');"></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold tracking-wider text-text-muted uppercase">Thursday</span>
+<span class="text-sm font-bold text-text-main dark:text-white">Oct 24</span>
+</div>
+</div>
+<button class="p-2 rounded-full bg-white dark:bg-surface-dark hover:bg-black/5 dark:hover:bg-white/10 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-text-main dark:text-white" style="font-size: 20px;">notifications</span>
+</button>
+</div>
+<div>
+<h1 class="text-3xl font-bold text-navy dark:text-white tracking-tight leading-tight">Overview</h1>
+</div>
+</header>
+<main class="flex flex-col gap-8 px-5">
+<section class="relative overflow-hidden rounded-[2rem] bg-navy p-6 text-white shadow-soft group">
+<div class="absolute -right-12 -top-12 h-64 w-64 rounded-full bg-secondary/30 blur-3xl"></div>
+<div class="relative z-10 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 backdrop-blur-md border border-white/5">
+<span class="material-symbols-outlined text-primary text-[16px]">bolt</span>
+<span class="text-[10px] font-bold tracking-widest text-primary uppercase">High Momentum</span>
+</div>
+<button class="text-white/40 hover:text-white transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="text-xs font-semibold tracking-wide text-white/50 uppercase">This Week's Focus</h2>
+<p class="text-xl font-bold leading-snug text-white">Complete Chapter 4 &amp; 5 Practice Tests</p>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<div class="flex -space-x-2">
+<div class="h-8 w-8 rounded-full border-2 border-navy bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-navy">edit_note</span>
+</div>
+<div class="h-8 w-8 rounded-full border-2 border-navy bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-navy">quiz</span>
+</div>
+<div class="h-8 w-8 rounded-full border-2 border-navy bg-navy flex items-center justify-center bg-white/10">
+<span class="text-[10px] font-medium">+1</span>
+</div>
+</div>
+<span class="text-xs font-medium text-white/60">3 priority tasks remaining</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-5">
+<div class="flex items-end justify-between px-1">
+<h2 class="text-lg font-bold text-navy dark:text-white">Long Term Goals</h2>
+<button class="text-xs font-bold text-secondary hover:text-navy dark:hover:text-white transition-colors bg-secondary/10 px-3 py-1.5 rounded-full">See All</button>
+</div>
+<div class="group relative flex flex-col gap-6 rounded-[2rem] bg-surface-light dark:bg-surface-dark p-6 shadow-soft transition-all active:scale-[0.99]">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary dark:text-white dark:bg-secondary/40 shadow-sm">
+<span class="material-symbols-outlined">translate</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-lg font-bold text-navy dark:text-white leading-tight">TOEIC 700 Score</h3>
+<p class="text-xs font-medium text-text-muted">Personal Development</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted mb-0.5">Goal Date</span>
+<span class="text-sm font-bold text-navy dark:text-white bg-background-light dark:bg-white/5 px-2 py-1 rounded-lg">Dec 2026</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-end justify-between">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-bold text-navy dark:text-white tabular-nums tracking-tight">482</span>
+<span class="text-sm font-medium text-text-muted mb-0.5">days remaining</span>
+</div>
+<span class="text-xs font-bold text-secondary dark:text-secondary-light">35% Elapsed</span>
+</div>
+<div class="relative h-3 w-full rounded-full bg-progress-bg dark:bg-progress-bg-dark overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-secondary dark:bg-secondary rounded-full" style="width: 35%"></div>
+</div>
+<div class="flex justify-between text-[10px] font-semibold text-text-muted uppercase tracking-wide">
+<span>Start</span>
+<span>Final Goal</span>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-700/50 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="flex h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_rgba(249,245,6,0.6)] animate-pulse"></span>
+<span class="text-sm font-medium text-navy dark:text-white truncate max-w-[140px]">Next: Vocab Test 4</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">event</span>
+<span class="text-xs font-medium">Feb 21</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col gap-6 rounded-[2rem] bg-surface-light dark:bg-surface-dark p-6 shadow-soft transition-all active:scale-[0.99]">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary dark:text-white dark:bg-secondary/40 shadow-sm">
+<span class="material-symbols-outlined">directions_run</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-lg font-bold text-navy dark:text-white leading-tight">Sub-4hr Marathon</h3>
+<p class="text-xs font-medium text-text-muted">Health &amp; Fitness</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[10px] font-bold uppercase tracking-wider text-text-muted mb-0.5">Goal Date</span>
+<span class="text-sm font-bold text-navy dark:text-white bg-background-light dark:bg-white/5 px-2 py-1 rounded-lg">Aug 2024</span>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-end justify-between">
+<div class="flex items-baseline gap-1.5">
+<span class="text-3xl font-bold text-navy dark:text-white tabular-nums tracking-tight">120</span>
+<span class="text-sm font-medium text-text-muted mb-0.5">days remaining</span>
+</div>
+<span class="text-xs font-bold text-secondary dark:text-secondary-light">60% Elapsed</span>
+</div>
+<div class="relative h-3 w-full rounded-full bg-progress-bg dark:bg-progress-bg-dark overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-secondary dark:bg-secondary rounded-full" style="width: 60%"></div>
+</div>
+<div class="flex justify-between text-[10px] font-semibold text-text-muted uppercase tracking-wide">
+<span>Start</span>
+<span>Final Goal</span>
+</div>
+</div>
+<div class="border-t border-gray-100 dark:border-gray-700/50 pt-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="flex h-2 w-2 rounded-full bg-secondary/50"></span>
+<span class="text-sm font-medium text-navy dark:text-white truncate max-w-[140px]">Next: 15k Long Run</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-muted">
+<span class="material-symbols-outlined text-[14px]">event</span>
+<span class="text-xs font-medium">Sunday</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="h-12"></div>
+</main>
+<div class="fixed bottom-24 right-6 z-40">
+<button class="flex h-14 w-14 items-center justify-center rounded-full bg-navy dark:bg-surface-light text-white dark:text-navy shadow-lg shadow-navy/20 dark:shadow-white/10 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+<nav class="glass-nav fixed bottom-0 left-0 right-0 z-50 flex h-20 w-full max-w-md mx-auto items-start justify-around px-2 pt-3 pb-8">
+<button class="group flex flex-col items-center gap-1.5 p-1 w-16">
+<span class="material-symbols-outlined text-navy dark:text-white transition-colors filled">dashboard</span>
+<span class="text-[10px] font-bold text-navy dark:text-white opacity-100 group-hover:opacity-100 transition-opacity">Overview</span>
+</button>
+<button class="group flex flex-col items-center gap-1.5 p-1 w-16">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-navy dark:group-hover:text-white transition-colors">calendar_today</span>
+<span class="text-[10px] font-medium text-gray-500 opacity-70 group-hover:opacity-100 transition-opacity">Plan</span>
+</button>
+<button class="group flex flex-col items-center gap-1.5 p-1 w-16">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-navy dark:group-hover:text-white transition-colors">psychology</span>
+<span class="text-[10px] font-medium text-gray-500 opacity-70 group-hover:opacity-100 transition-opacity">Reflect</span>
+</button>
+<button class="group flex flex-col items-center gap-1.5 p-1 w-16">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-navy dark:group-hover:text-white transition-colors">settings</span>
+<span class="text-[10px] font-medium text-gray-500 opacity-70 group-hover:opacity-100 transition-opacity">Settings</span>
+</button>
+</nav>
+</div>
+
+</body></html>
