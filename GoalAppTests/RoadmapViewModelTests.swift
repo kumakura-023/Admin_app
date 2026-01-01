@@ -52,7 +52,7 @@ final class RoadmapViewModelTests: XCTestCase {
         let goalRepository = GoalRepositoryMock(goals: [goal])
         let milestoneRepository = MilestoneRepositoryMock(
             milestonesByGoalId: ["goal-1": [milestoneB, milestoneA, milestoneC]],
-            activeMilestone: milestoneC
+            activeMilestoneByGoalId: ["goal-1": milestoneC]
         )
 
         let viewModel = RoadmapViewModel(
@@ -79,7 +79,7 @@ final class RoadmapViewModelTests: XCTestCase {
 
         let viewModel = RoadmapViewModel(
             goalRepository: GoalRepositoryMock(goals: [goal]),
-            milestoneRepository: MilestoneRepositoryMock(milestonesByGoalId: [:], activeMilestone: nil)
+            milestoneRepository: MilestoneRepositoryMock(milestonesByGoalId: [:], activeMilestoneByGoalId: [:])
         )
 
         await viewModel.load(goalId: "goal-1")
@@ -107,19 +107,19 @@ private final class GoalRepositoryMock: GoalRepository {
 
 private final class MilestoneRepositoryMock: MilestoneRepository {
     private let milestonesByGoalId: [String: [Milestone]]
-    private let activeMilestone: Milestone?
+    private let activeMilestoneByGoalId: [String: Milestone]
 
-    init(milestonesByGoalId: [String: [Milestone]], activeMilestone: Milestone?) {
+    init(milestonesByGoalId: [String: [Milestone]], activeMilestoneByGoalId: [String: Milestone]) {
         self.milestonesByGoalId = milestonesByGoalId
-        self.activeMilestone = activeMilestone
+        self.activeMilestoneByGoalId = activeMilestoneByGoalId
     }
 
     func fetchMilestones(goalId: String) async throws -> [Milestone] {
         milestonesByGoalId[goalId] ?? []
     }
 
-    func fetchActiveMilestone(referenceDate: Date) async throws -> Milestone? {
-        activeMilestone
+    func fetchActiveMilestone(goalId: String, referenceDate: Date) async throws -> Milestone? {
+        activeMilestoneByGoalId[goalId]
     }
 
     func create(input: MilestoneCreateInput) async throws -> Milestone {

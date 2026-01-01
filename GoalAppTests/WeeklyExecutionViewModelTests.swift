@@ -4,7 +4,10 @@ import XCTest
 final class WeeklyExecutionViewModelTests: XCTestCase {
     func testOverduePromptHiddenWhenNoActiveMilestone() async {
         let repository = MilestoneRepositoryMock(activeMilestone: nil)
-        let viewModel = WeeklyExecutionViewModel(milestoneRepository: repository)
+        let viewModel = WeeklyExecutionViewModel(
+            milestoneRepository: repository,
+            currentGoalProvider: CurrentGoalProviderMock(goalId: "goal-1")
+        )
 
         await viewModel.load(
             weekStartDate: Date(timeIntervalSince1970: 1_700_000_000),
@@ -30,7 +33,10 @@ final class WeeklyExecutionViewModelTests: XCTestCase {
             progressPercent: 0
         )
         let repository = MilestoneRepositoryMock(activeMilestone: milestone)
-        let viewModel = WeeklyExecutionViewModel(milestoneRepository: repository)
+        let viewModel = WeeklyExecutionViewModel(
+            milestoneRepository: repository,
+            currentGoalProvider: CurrentGoalProviderMock(goalId: "goal-1")
+        )
 
         await viewModel.load(
             weekStartDate: referenceDate,
@@ -62,7 +68,7 @@ private final class MilestoneRepositoryMock: MilestoneRepository {
         []
     }
 
-    func fetchActiveMilestone(referenceDate: Date) async throws -> Milestone? {
+    func fetchActiveMilestone(goalId: String, referenceDate: Date) async throws -> Milestone? {
         activeMilestone
     }
 
@@ -102,3 +108,11 @@ private final class MilestoneRepositoryMock: MilestoneRepository {
 }
 
 private struct TestError: Error {}
+
+private struct CurrentGoalProviderMock: CurrentGoalProvider {
+    let goalId: String?
+
+    func fetchCurrentGoalId() async -> String? {
+        goalId
+    }
+}

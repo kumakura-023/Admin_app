@@ -53,7 +53,7 @@ private final class MilestoneRepositoryMock: MilestoneRepository {
         milestones
     }
 
-    func fetchActiveMilestone(referenceDate: Date) async throws -> Milestone? {
+    func fetchActiveMilestone(goalId: String, referenceDate: Date) async throws -> Milestone? {
         nil
     }
 
