@@ -3,13 +3,20 @@ import SwiftUI
 struct AppRootView: View {
     @StateObject private var tabState = TabStateViewModel()
     @Environment(\.scenePhase) private var scenePhase
+    
+    // Instantiate repositories at the root level to share state (InMemory)
     private let goalRepository = InMemoryGoalRepository()
+    private let milestoneRepository = InMemoryMilestoneRepository()
+    private let weeklyObjectiveRepository = InMemoryWeeklyObjectiveRepository()
     private let lifecycleManager = AppLifecycleManager()
 
     var body: some View {
         TabView(selection: $tabState.selectedTab) {
             NavigationStack(path: $tabState.overviewPath) {
-                OverviewView(goalRepository: goalRepository)
+                OverviewView(
+                    goalRepository: goalRepository,
+                    weeklyObjectiveRepository: weeklyObjectiveRepository
+                )
             }
             .tabItem {
                 Label("Overview", systemImage: "square.grid.2x2")
@@ -17,7 +24,12 @@ struct AppRootView: View {
             .tag(Tab.overview)
 
             NavigationStack(path: $tabState.executePath) {
-                MomentumView()
+                MomentumView(
+                    dailyTraceRepository: nil, // Not implemented yet
+                    weeklyObjectiveRepository: weeklyObjectiveRepository,
+                    milestoneRepository: milestoneRepository,
+                    goalRepository: goalRepository
+                )
             }
             .tabItem {
                 Label("Execute", systemImage: "bolt")
